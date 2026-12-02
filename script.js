@@ -24,12 +24,13 @@ textInputButton.addEventListener('click', () => {
 
 // Login Form Handling
 loginForm.addEventListener('submit', (event) => {
-  event.preventDefault(); // Prevent default form submission
-
-  // Replace with your actual validation/login logic
+  event.preventDefault(); 
+  
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
-  const isAuthenticated = username === 'superUser' && password === 'superUser';
+  const isAuthenticated =
+  (username === 'superUser' && password === 'superUser') ||
+  (username === 'admin' && password === 'admin');
 
   loginMessage.textContent = isAuthenticated ? "Login successful!" : "Invalid username or password.";
   loginMessage.classList.add('shake'); // Add shake animation on error
